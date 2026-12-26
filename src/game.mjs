@@ -515,10 +515,11 @@ function capture() {
   if (phase === 'photo') view.frame(1, true);
   else if (phase === 'replay') view.drive(replay.at(tape), 1, replayMode, false, 0, true);
   else return;
+  const name = view.partner ? 'Lineup' : opts.car ? 'AMR24' : '911-GT3-Cup';
   $('screen').toBlob((blob) => {
     if (!blob) return;
     const link = document.createElement('a');
-    link.download = 'Apex-Hour-' + (view.partner ? 'Lineup' : opts.car ? 'AMR24' : '911-GT3-Cup') + '.png';
+    link.download = 'Apex-Hour-' + name + '.png';
     link.href = URL.createObjectURL(blob);
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
@@ -556,6 +557,10 @@ for (const [id, fn] of Object.entries({
   audio: toggleSound,
   changeCam: camera,
   reCam: camera,
+  savePhoto: capture,
+  saveReplay: capture,
+  downshift: () => race?.shiftBy(-1),
+  upshift: () => race?.shiftBy(1),
   play: togglePlayback,
   exitReplay,
 }))
