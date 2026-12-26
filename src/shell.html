@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0e12" />
+    <title>Apex Hour | McDowell Raceway</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="chev" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M22 12H3m8-8-8 8 8 8" /></symbol>
+      <symbol id="cam" viewBox="0 0 24 24">
+        <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m-6 0 6-6" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="tune" viewBox="0 0 24 24">
+        <path d="M3 7h4m5 0h9M3 17h10m5 0h3" />
+        <circle cx="9.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path d="M7 6h10q4 0 5 11c0 3-3 3-6-1H8c-3 4-6 4-6 1Q3 6 7 6ZM6 11h4m-2-2v4m7-1h.3m2-2h.3" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16" /></symbol>
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path d="M4 22V3h16v12H4" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M4 3h4v4H4zm8 0h4v4h-4zM8 7h4v4H8zm8 0h4v4h-4zM4 11h4v4H4zm8 0h4v4h-4z"
+        />
+      </symbol>
+    </svg>
+    <canvas id="screen" aria-label="3D showroom and racing circuit"></canvas>
+    <main id="garage" hidden>
+      <header>
+        <div class="brand"><i></i>APEX<span>HOUR</span></div>
+        <nav>
+          <button id="controls">
+            <svg><use href="#pad" /></svg><span>Controls</span>
+          </button>
+          <button id="audio" aria-label="Toggle sound" title="Sound (M)">
+            <svg><use href="#sound" /></svg>
+          </button>
+          <button id="settings" aria-label="Settings" title="Settings">
+            <svg><use href="#tune" /></svg>
+          </button>
+          <button id="fullscreen" aria-label="Full screen" title="Full screen (F)">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="title">
+        <div class="label" id="manufacturer"></div>
+        <h1 id="model"></h1>
+      </section>
+      <section id="specs"></section>
+      <button id="prev" class="turn" aria-label="Previous car">
+        <svg><use href="#chev" /></svg>
+      </button>
+      <button id="next" class="turn" aria-label="Next car">
+        <svg><use href="#chev" /></svg>
+      </button>
+      <section id="looks">
+        <div id="paints"></div>
+        <div id="page"><i></i><i></i></div>
+        <button id="inspect">
+          <svg><use href="#cam" /></svg>Inspect
+        </button>
+      </section>
+      <footer>
+        <button class="field" id="layout">
+          <canvas id="mini" width="180" height="104"></canvas
+          ><span><small>Circuit</small><b id="course"></b></span><svg><use href="#chev" /></svg>
+        </button>
+        <button class="field" id="event">
+          <svg class="raceflag"><use href="#flag" /></svg><span><small>Session</small><b id="session"></b></span
+          ><svg><use href="#chev" /></svg>
+        </button>
+        <button id="start" class="primary">
+          Race <svg><use href="#arrow" /></svg>
+        </button>
+      </footer>
+    </main>
+    <aside id="photo" hidden>
+      <button id="exitPhoto">
+        <svg><use href="#back" /></svg>Garage
+      </button>
+      <button class="save" id="savePhoto">
+        <svg><use href="#cam" /></svg> Save photo
+      </button>
+      <div class="strip" id="shots">
+        <button data-shot="0">Front</button><button data-shot="1">Side</button
+        ><button data-shot="2">Rear</button><button data-shot="3">Top</button
+        ><button data-shot="4">Both cars</button>
+      </div>
+      <span id="hint">Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; H to hide</span>
+    </aside>
+    <section id="hud" hidden>
+      <div id="leftHud">
+        <div id="status"></div>
+        <div id="tower"></div>
+      </div>
+      <div id="timing">
+        <div><small>Lap time</small><b id="clock"></b></div>
+        <div><small>Best</small><b id="best"></b></div>
+        <span id="delta"></span>
+      </div>
+      <div id="raceTools">
+        <button id="changeCam" aria-label="Change camera">
+          <svg><use href="#cam" /></svg>
+        </button>
+        <button id="stop" aria-label="Pause">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+      <div id="dash">
+        <div id="meter"><i></i></div>
+        <div class="row"><span id="gear"></span><b id="speed"></b><small id="units"></small></div>
+        <div class="pedals"><i id="brake"></i><i id="gas"></i></div>
+      </div>
+      <canvas id="map" width="460" height="310"></canvas>
+      <div id="banner" hidden></div>
+      <div id="cue"></div>
+      <div id="lights" hidden>
+        <div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div>
+        <b id="goText"></b>
+      </div>
+      <div id="shifters">
+        <button id="downshift" aria-label="Downshift">−</button
+        ><button id="upshift" aria-label="Upshift">+</button>
+      </div>
+      <div id="touch">
+        <div><button data-key="ArrowLeft">‹</button><button data-key="ArrowRight">›</button></div>
+        <div><button data-key="ArrowDown">Brake</button><button data-key="ArrowUp">Gas</button></div>
+      </div>
+    </section>
+    <aside id="replay" hidden>
+      <div id="rec">Replay</div>
+      <button class="save" id="saveReplay">
+        <svg><use href="#cam" /></svg> Save photo
+      </button>
+      <div class="strip">
+        <button id="play">Pause</button
+        ><input type="range" aria-label="Replay time" id="seek" min="0" step=".01" /><button id="reCam">
+          Camera</button
+        ><button id="exitReplay">Results</button>
+      </div>
+    </aside>
+    <dialog id="panel"><div id="inner"></div></dialog>
+    <div id="load">
+      <div class="brand"><i></i>APEX<span>HOUR</span></div>
+      <div id="loadText">Preparing the garage</div>
+    </div>
+    <pre hidden>NOTICES</pre>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>
